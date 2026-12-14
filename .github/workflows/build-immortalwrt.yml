@@ -199,7 +199,7 @@ jobs:
           python3 - << 'EOF'
           import glob, os, re, subprocess, sys
 
-          c_files = glob.glob("build_dir/target-*/mt76-*/mac80211.c")
+          c_files = glob.glob("build_dir/target-*/linux-*/mt76-*/mac80211.c")
           if not c_files:
               print("::error::لم يتم العثور على mac80211.c داخل mt76", file=sys.stderr)
               sys.exit(1)
@@ -208,7 +208,6 @@ jobs:
           with open(c_path, "r", encoding="utf-8") as f:
               orig = f.read()
 
-          # اكتشاف ترتيب معاملات CHAN5G تلقائياً: (chan, freq) أو (freq, chan)
           m_block = re.search(r"(mt76_channels_5ghz\s*\[\s*\]\s*=\s*\{)(.*?)(\};)", orig, re.S)
           if not m_block:
               print("::error::لم يتم العثور على mt76_channels_5ghz في mac80211.c", file=sys.stderr)
